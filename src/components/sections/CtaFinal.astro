@@ -1,6 +1,7 @@
 ---
 import { site } from '../../lib/site';
 import WaitlistForm from '../ui/WaitlistForm.astro';
+import Reveal from '../ui/Reveal.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 interface Props { withForm?: boolean }
 const { withForm = false } = Astro.props;
@@ -8,8 +9,20 @@ const { withForm = false } = Astro.props;
 <section class="section waitlist" id={withForm ? 'lista-de-espera' : undefined} aria-labelledby="waitlist-title">
   <div class:list={['wrap', { 'waitlist-grid': withForm }]}>
     <SectionHeading id="waitlist-title" title="Lista de espera" label="Lanzamiento">
-      <p>Las primeras ciudades y zonas todavía están por confirmar. Indica dónde te gustaría recibir tus comidas y qué plan te interesa.</p>
+      <p>Aún estamos confirmando las primeras ciudades y zonas. Cuéntanos dónde quieres recibir tus comidas y qué plan te interesa: te avisaremos antes del lanzamiento.</p>
     </SectionHeading>
     {withForm ? <WaitlistForm /> : <a class="button" href={site.waitlist}>{site.cta} <span aria-hidden="true">↗</span></a>}
   </div>
+  {withForm && (
+    <div class="wrap apunte">
+      <Reveal>
+        <h3 class="apunte-title">Qué pasa al apuntarte</h3>
+        <ol class="editorial-grid numbered apunte-pasos" role="list">
+          <li><h3>Dejas tus datos.</h3><p>Medio minuto. Apuntarse es gratis y no te compromete a nada.</p></li>
+          <li><h3>Te escribimos antes del lanzamiento.</h3><p>Con los precios, las zonas de reparto y la fecha de tu ciudad.</p></li>
+          <li><h3>Tú decides.</h3><p>Si te conviene, eliges tu plan y tus horarios. Si no, no pasa nada.</p></li>
+        </ol>
+      </Reveal>
+    </div>
+  )}
 </section>
